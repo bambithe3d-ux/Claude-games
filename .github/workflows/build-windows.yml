@@ -1,0 +1,26 @@
+name: Build Windows 10 EXE
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+
+      - name: Build Windows 10 EXE
+        run: x86_64-w64-mingw32-gcc -O2 -mwindows file_lag.c -o file_lag.exe
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: file_lag-windows
+          path: file_lag.exe
